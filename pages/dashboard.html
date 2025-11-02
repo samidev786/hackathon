@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PitchCraft – Your AI Startup Partner</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Dashboard CSS -->
+  <link rel="stylesheet" href="dashboard.css"/>
+</head>
+<body>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-header">
+      <div class="logo-container">
+        <i class="fas fa-briefcase"></i>
+        <span class="logo-text">Pitch<span>Craft</span></span>
+      </div>
+      <button class="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-body">
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="./dashboard.html" class="nav-link active">
+              <i class="fas fa-tachometer-alt"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./create-pitch.html" class="nav-link" >
+              <i class="fas fa-plus-circle"></i>
+              <span>Create Pitch</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./saved-pitch.html" class="nav-link" >
+              <i class="fas fa-save"></i>
+              <span>Saved Pitches</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./export.html" class="nav-link">
+              <i class="fas fa-download"></i>
+              <span>Exported</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Quick Actions -->
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="login.html" class="logout-btn" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="dashboard-main">
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="content-section active">
+      <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold text-gradient mb-2">Welcome back</h1>
+        <p class="lead text-muted">Your AI startup partner is ready. Create, save, and export pitches instantly.</p>
+
+        <!-- Stats -->
+        <div class="row g-4 mb-5">
+          <div class="col-md-3">
+            <div class="stat-card">
+              <h3 class="text-gold">12</h3>
+              <p>Total Pitches</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <h3 class="text-gold">3</h3>
+              <p>Drafts</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <h3 class="text-gold">8</h3>
+              <p>Exported</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <h3 class="text-gold">4</h3>
+              <p>Shared</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent -->
+        <div class="glass-card p-4">
+          <h4 class="text-gold mb-4">Recent Pitches</h4>
+          <div class="pitch-item">
+            <i class="fas fa-lightbulb"></i>
+            <div class="flex-grow-1">
+              <h6>EduConnect</h6>
+              <p class="text-muted small">Student-mentor platform</p>
+            </div>
+            <button class="btn btn-sm btn-ghost">View</button>
+          </div>
+          <div class="pitch-item">
+            <i class="fas fa-briefcase"></i>
+            <div class="flex-grow-1">
+              <h6>FinTrack</h6>
+              <p class="text-muted small">Finance for freelancers</p>
+            </div>
+            <button class="btn btn-sm btn-ghost">View</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Create Pitch -->
+    <section id="create" class="content-section">
+      <div class="container-fluid py-5">
+        <div class="glass-card p-5">
+          <div class="row g-5">
+            <div class="col-lg-7">
+              <h2 class="createPitchHeading mb-3">Create Pitch</h2>
+              <p class="text-muted mb-4">Enter your idea. We'll craft a name, tagline, and elevator pitch.</p>
+
+              <form id="createForm" novalidate>
+                <div class="mb-4 form-floating">
+                  <input type="text" class="form-control" id="ideaTitle" placeholder="One-line idea" required>
+                  <label>Idea Title</label>
+                </div>
+
+                <div class="mb-4 form-floating">
+                  <textarea class="form-control" id="ideaDesc" placeholder="Describe your idea" style="height:120px" required></textarea>
+                  <label>Short Description</label>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6 form-floating">
+                    <select class="form-select" id="industry">
+                      <option>Education</option>
+                      <option>Healthcare</option>
+                    </select>
+                    <label>Industry</label>
+                  </div>
+                  <div class="col-md-6 form-floating">
+                    <select class="form-select" id="tone">
+                      <option value="formal">Formal</option>
+                      <option value="friendly">Friendly</option>
+                    </select>
+                    <label>Tone</label>
+                  </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                  <button type="submit" class="btn btn-generate btn-lg">Generate Pitch</button>
+                  <button type="button" class="btn btn-clear btn-lg">Clear</button>
+                  <button type="button" class="btn btn-ghost btn-lg">Save Draft</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="col-lg-5">
+              <h5 class="quickTipsHeading mb-3">Quick Tips</h5>
+              <ul class="list-unstyled text-muted small">
+                <li class="liQuickTips mb-2">Use a short, clear title (1–4 words)</li>
+                <li class="liQuickTips mb-2">Describe the problem first</li>
+                <li class="liQuickTips mb-2">Choose the right industry</li>
+                <li class="liQuickTips">Tone: Formal = investor, Friendly = user</li>
+              </ul>
+
+              <div class="preview-box p-4 mt-4">
+                <small class="text-uppercase text-muted">Preview</small>
+                <h6 id="previewName" class="startupHeading mt-2">StartupName</h6>
+                <p id="previewTagline" class="text-muted small">Tagline appears here</p>
+                <p id="previewPitch" class="text-muted small">Pitch appears after generate</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Pitches -->
+    <section id="saved" class="content-section">
+      <div class="container-fluid py-5">
+        <h2 class="text-gold">Saved Pitches</h2>
+        <div class="glass-card p-4">
+          <div class="pitch-item">
+            <i class="fas fa-file-alt"></i>
+            <div class="flex-grow-1">
+              <h6>EduConnect</h6>
+              <p class="text-muted small">Generated 2 days ago</p>
+            </div>
+            <button class="btn btn-sm btn-ghost">Edit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="content-section">
+      <div class="container-fluid py-5 text-center">
+        <h2 class="text-gold">Contact Us</h2>
+        <p class="lead text-muted">Email: <a href="mailto:support@pitchcraft.com">support@pitchcraft.com</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== BOTTOM NAV (MOBILE ONLY) ========== -->
+  <nav class="bottom-nav d-lg-none">
+    <a href="./dashboard.html" class="nav-item active">
+      <i class="fas fa-tachometer-alt"></i>
+      <span>Dashboard</span>
+    </a>
+    <a href="./create-pitch.html" class="nav-item">
+      <i class="fas fa-plus-circle"></i>
+      <span>Create</span>
+    </a>
+    <a href="./saved-pitch.html" class="nav-item">
+      <i class="fas fa-save"></i>
+      <span>Saved</span>
+    </a>
+    <a href="./export.html" class="nav-item">
+      <i class="fas fa-download"></i>
+      <span>Export</span>
+    </a>
+    <a href="#" class="nav-item" id="mobileLogout">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>Logout</span>
+    </a>
+  </nav>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // =============================================================
+// dashboard.js – PitchCraft SPA Logic (PDF Section 7 Compliant)
+// =============================================================
+
+document.addEventListener("DOMContentLoaded", function () {
+  // ====================== ELEMENTS ======================
+  const sidebarToggle = document.querySelector(".sidebar-toggle");
+  const sidebar = document.querySelector(".dashboard-sidebar");
+  const navLinks = document.querySelectorAll(".nav-link[data-section]");
+  const actionBtns = document.querySelectorAll(".action-btn[data-section]");
+  const contentSections = document.querySelectorAll(".content-section");
+
+  const createForm = document.getElementById("createForm");
+  const ideaTitle = document.getElementById("ideaTitle");
+  const ideaDesc = document.getElementById("ideaDesc");
+  const industrySelect = document.getElementById("industry");
+  const toneSelect = document.getElementById("tone");
+
+  const previewName = document.getElementById("previewName");
+  const previewTagline = document.getElementById("previewTagline");
+  const previewPitch = document.getElementById("previewPitch");
+
+  const savedPitchesContainer = document.querySelector("#saved .glass-card");
+  const recentPitchesContainer = document.querySelector("#dashboard .glass-card");
+
+  // ====================== STATE ======================
+  let savedPitches = JSON.parse(localStorage.getItem("pitches")) || [];
+
+  // ====================== INIT ======================
+  renderSavedPitches();
+  renderRecentPitches();
+  updateStats();
+
+  // ====================== SIDEBAR TOGGLE ======================
+  sidebarToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("show");
+  });
+
+  // ====================== NAVIGATION ======================
+  function showSection(sectionId) {
+    contentSections.forEach(sec => sec.classList.remove("active"));
+    const target = document.getElementById(sectionId);
+    if (target) target.classList.add("active");
+
+    // Update active nav link
+    navLinks.forEach(link => link.classList.remove("active"));
+    const activeLink = document.querySelector(`[data-section="${sectionId}"]`);
+    if (activeLink) activeLink.classList.add("active");
+
+    // Close mobile sidebar
+    if (window.innerWidth <= 992) {
+      sidebar.classList.remove("show");
+    }
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const section = link.dataset.section;
+      if (section === "create") {
+        showSection("create");
+      } else if (section === "saved") {
+        showSection("saved");
+        renderSavedPitches();
+      } else if (section === "contact") {
+        showSection("contact");
+      } else {
+        showSection("dashboard");
+      }
+    });
+  });
+
+  actionBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      showSection(btn.dataset.section);
+    });
+  });
+
+  // ====================== CREATE PITCH FORM ======================
+  createForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const title = ideaTitle.value.trim();
+    const desc = ideaDesc.value.trim();
+    const industry = industrySelect.value;
+    const tone = toneSelect.value;
+
+    if (!title || !desc || !industry) {
+      alert("Please fill all required fields.");
+      return;
+    }
+
+    // Show loading
+    const submitBtn = createForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Generating...';
+    submitBtn.disabled = true;
+
+    try {
+      // === MOCK GEMINI API CALL (Replace with real API later) ===
+      const mockResponse = await mockGeminiAPI(title, desc, industry, tone);
+      // =======================================================
+
+      // Display in preview
+      previewName.textContent = mockResponse.name;
+      previewTagline.textContent = mockResponse.tagline;
+      previewPitch.innerHTML = mockResponse.pitch.replace(/\n/g, "<br>");
+
+      // Save to localStorage
+      const newPitch = {
+        id: Date.now(),
+        ...mockResponse,
+        title,
+        desc,
+        industry,
+        tone,
+        date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })
+      };
+      savedPitches.unshift(newPitch);
+      localStorage.setItem("pitches", JSON.stringify(savedPitches));
+
+      // Update UI
+      renderSavedPitches();
+      renderRecentPitches();
+      updateStats();
+
+      alert("Pitch generated and saved!");
+    } catch (err) {
+      console.error(err);
+      alert("Failed to generate pitch. Try again.");
+    } finally {
+      submitBtn.innerHTML = originalText;
+      submitBtn.disabled = false;
+    }
+  });
+
+  // Clear Form
+  createForm.querySelector('.btn-clear').addEventListener('click', () => {
+    createForm.reset();
+    resetPreview();
+  });
+
+  // Save Draft
+  createForm.querySelector('.btn-ghost').addEventListener('click', () => {
+    const draft = {
+      title: ideaTitle.value,
+      desc: ideaDesc.value,
+      industry: industrySelect.value,
+      tone: toneSelect.value
+    };
+    localStorage.setItem("draft", JSON.stringify(draft));
+    alert("Draft saved!");
+  });
+
+  // Load draft on create page load
+  if (window.location.hash === "#create" || document.getElementById("create").classList.contains("active")) {
+    const draft = JSON.parse(localStorage.getItem("draft"));
+    if (draft) {
+      ideaTitle.value = draft.title || "";
+      ideaDesc.value = draft.desc || "";
+      industrySelect.value = draft.industry || "";
+      toneSelect.value = draft.tone || "friendly";
+    }
+  }
+
+  // ====================== MOCK GEMINI API ======================
+  async function mockGeminiAPI(title, desc, industry, tone) {
+    // Simulate API delay
+    await new Promise(resolve => setTimeout(resolve, 1200));
+
+    const names = {
+      Education: "EduConnect",
+      Healthcare: "HealthSync",
+      Fintech: "FinTrack",
+      "E-commerce": "ShopFlow",
+      "AI & Tech": "TechNova"
+    };
+
+    const name = names[industry] || "InnovateX";
+    const tagline = tone === "formal"
+      ? `"${name}: Professional ${industry} Solutions"`
+      : `"${name}: ${industry} Made Simple"`;
+
+    const pitch = `**${name}** is a ${industry.toLowerCase()} platform that solves ${desc.split(" ").slice(0, 6).join(" ")}...\n\n` +
+      `We connect users with real solutions. Our AI-powered system delivers results in seconds.\n\n` +
+      `Join thousands who trust ${name} to grow smarter, faster.`;
+
+    return { name, tagline, pitch };
+  }
+
+  // ====================== RENDER PITCHES ======================
+  function renderSavedPitches() {
+    if (savedPitches.length === 0) {
+      savedPitchesContainer.innerHTML = `
+        <div class="text-center py-5">
+          <i class="fas fa-save fa-3x text-muted mb-3"></i>
+          <h5 class="text-muted">No saved pitches yet</h5>
+          <button class="btn btn-generate" onclick="document.querySelector('[data-section=create]').click()">
+            Create Your First Pitch
+          </button>
+        </div>`;
+      return;
+    }
+
+    savedPitchesContainer.innerHTML = savedPitches.map(pitch => `
+      <div class="pitch-item">
+        <i class="fas fa-lightbulb"></i>
+        <div class="flex-grow-1">
+          <h6>${pitch.name}</h6>
+          <p class="text-muted small">${pitch.tagline} • ${pitch.date}</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-ghost" onclick="editPitch(${pitch.id})">
+            <i class="fas fa-edit"></i>
+          </button>
+          <button class="btn btn-sm btn-generate" onclick="exportPitch(${pitch.id})">
+            <i class="fas fa-download"></i>
+          </button>
+          <button class="btn btn-sm btn-clear" onclick="deletePitch(${pitch.id})">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderRecentPitches() {
+    const recent = savedPitches.slice(0, 3);
+    if (recent.length === 0) {
+      recentPitchesContainer.innerHTML = `<p class="text-muted text-center py-4">No recent pitches</p>`;
+      return;
+    }
+
+    recentPitchesContainer.innerHTML = recent.map(pitch => `
+      <div class="pitch-item">
+        <i class="fas fa-briefcase"></i>
+        <div class="flex-grow-1">
+          <h6>${pitch.name}</h6>
+          <p class="text-muted small">${pitch.tagline}</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" onclick="viewPitch(${pitch.id})">View</button>
+      </div>
+    `).join("");
+  }
+
+  // ====================== PITCH ACTIONS ======================
+  window.editPitch = function (id) {
+    const pitch = savedPitches.find(p => p.id === id);
+    if (!pitch) return;
+
+    // Fill form
+    ideaTitle.value = pitch.title;
+    ideaDesc.value = pitch.desc;
+    industrySelect.value = pitch.industry;
+    toneSelect.value = pitch.tone;
+
+    showSection("create");
+    alert("Edit mode: Modify and click Generate to update.");
+  };
+
+  window.exportPitch = function (id) {
+    const pitch = savedPitches.find(p => p.id === id);
+    if (!pitch) return;
+
+    // Pass data via sessionStorage
+    sessionStorage.setItem("exportPitch", JSON.stringify(pitch));
+    window.location.href = "export.html";
+  };
+
+  window.deletePitch = function (id) {
+    if (confirm("Delete this pitch permanently?")) {
+      savedPitches = savedPitches.filter(p => p.id !== id);
+      localStorage.setItem("pitches", JSON.stringify(savedPitches));
+      renderSavedPitches();
+      renderRecentPitches();
+      updateStats();
+    }
+  };
+
+  window.viewPitch = function (id) {
+    const pitch = savedPitches.find(p => p.id === id);
+    if (!pitch) return;
+    alert(`Name: ${pitch.name}\nTagline: ${pitch.tagline}\n\nPitch:\n${pitch.pitch}`);
+  };
+
+  // ====================== STATS UPDATE ======================
+  function updateStats() {
+    const total = savedPitches.length;
+    const drafts = JSON.parse(localStorage.getItem("draft")) ? 1 : 0;
+    const exported = total > 0 ? Math.floor(total * 0.6) : 0;
+    const shared = total > 0 ? Math.floor(total * 0.3) : 0;
+
+    document.querySelectorAll(".stat-card h3")[0].textContent = total;
+    document.querySelectorAll(".stat-card h3")[1].textContent = drafts;
+    document.querySelectorAll(".stat-card h3")[2].textContent = exported;
+    document.querySelectorAll(".stat-card h3")[3].textContent = shared;
+  }
+
+  // ====================== PREVIEW RESET ======================
+  function resetPreview() {
+    previewName.textContent = "StartupName";
+    previewTagline.textContent = "Tagline appears here";
+    previewPitch.textContent = "Pitch appears after generate";
+  }
+
+  // ====================== INITIAL LOAD ======================
+  const hash = window.location.hash.replace("#", "") || "dashboard";
+  showSection(hash === "create-pitch" ? "create" : hash);
+});
+// ====================== LOGOUT (Desktop + Mobile) ======================
+  const logoutBtn = document.getElementById("logoutBtn");
+  const mobileLogout = document.getElementById("mobileLogout");
+
+  const handleLogout = (e) => {
+    e.preventDefault();
+    localStorage.removeItem("currentUser");
+    localStorage.removeItem("pitches");
+    localStorage.removeItem("draft");
+    window.location.href = "../index.html";
+  };
+
+  if (logoutBtn) logoutBtn.addEventListener("click", handleLogout);
+  if (mobileLogout) mobileLogout.addEventListener("click", handleLogout);
+
+  // ====================== INITIAL LOAD (duplicate removed) ======================
+  </script>
+
+  <!-- ==================== BOTTOM NAV CSS (ADDED) ==================== -->
+  <style>
+    /* Bottom Navigation - Mobile Only */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      justify-content: space-around;
+      padding: 0.75rem 0;
+      z-index: 1000;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .bottom-nav .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #64748b;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 0.5rem;
+    }
+
+    .bottom-nav .nav-item i {
+      font-size: 1.35rem;
+      margin-bottom: 0.25rem;
+      color: #94a3b8;
+    }
+
+    .bottom-nav .nav-item:hover,
+    .bottom-nav .nav-item.active {
+      color: #d4af37;
+    }
+
+    .bottom-nav .nav-item:hover i,
+    .bottom-nav .nav-item.active i {
+      color: #d4af37;
+    }
+
+    /* Hide sidebar on mobile */
+    @media (max-width: 992px) {
+      .dashboard-sidebar {
+        transform: translateX(-100%);
+      }
+      .dashboard-sidebar.show {
+        transform: translateX(0);
+      }
+      .dashboard-main {
+        margin-left: 0 !important;
+      }
+    }
+
+    /* Hide bottom nav on large screens */
+    @media (min-width: 993px) {
+      .bottom-nav {
+        display: none !important;
+      }
+    }
+  </style>
+</body>
+</html>

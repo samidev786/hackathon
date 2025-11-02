@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PitchCraft – Saved Pitches</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="saved-pitch.css"/>
+</head>
+<body>
+<!-- BOTTOM NAV (MOBILE ONLY) -->
+<nav class="bottom-nav d-lg-none">
+  <a href="./dashboard.html" class="nav-item">
+    <i class="fas fa-tachometer-alt"></i>
+    <span>Dashboard</span>
+  </a>
+  <a href="./create-pitch.html" class="nav-item">
+    <i class="fas fa-plus-circle"></i>
+    <span>Create</span>
+  </a>
+  <a href="./saved-pitch.html" class="nav-item active">
+    <i class="fas fa-save"></i>
+    <span>Saved</span>
+  </a>
+  <a href="./export.html" class="nav-item">
+    <i class="fas fa-download"></i>
+    <span>Export</span>
+  </a>
+  <a href="../index.html" class="nav-item" id="mobileLogout logoutBtn">
+    <i class="fas fa-sign-out-alt"></i>
+    <span>Logout</span>
+  </a>
+</nav>
+ <!-- ========== SIDEBAR ========== -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-header">
+      <div class="logo-container">
+        <i class="fas fa-briefcase"></i>
+        <span class="logo-text">Pitch<span>Craft</span></span>
+      </div>
+      <button class="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-body">
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="./dashboard.html" class="nav-link">
+              <i class="fas fa-tachometer-alt"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./create-pitch.html" class="nav-link" >
+              <i class="fas fa-plus-circle"></i>
+              <span>Create Pitch</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./saved-pitch.html" class="nav-link active" >
+              <i class="fas fa-save"></i>
+              <span>Saved Pitches</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="./export.html" class="nav-link">
+              <i class="fas fa-download"></i>
+              <span>Exported</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Quick Actions -->
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="login.html" class="logout-btn" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="dashboard-main">
+    <div class="container-fluid py-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-gold mb-0">Saved Pitches</h2>
+        <button class="btn btn-generate btn-sm" onclick="window.location.href='create-pitch.html'">
+          <i class="fas fa-plus me-2"></i> Create New
+        </button>
+      </div>
+
+      <div class="glass-card p-4">
+        <!-- Search & Filter -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input type="text" class="form-control" id="searchPitch" placeholder="Search pitches">
+              <label>Search by name or tagline</label>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-floating">
+              <select class="form-select" id="filterIndustry">
+                <option value="">All Industries</option>
+                <option>Education</option>
+                <option>Healthcare</option>
+                <option>Fintech</option>
+                <option>E-commerce</option>
+                <option>AI & Tech</option>
+              </select>
+              <label>Industry</label>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-floating">
+              <select class="form-select" id="sortBy">
+                <option value="date">Latest First</option>
+                <option value="name">Name A-Z</option>
+                <option value="industry">Industry</option>
+              </select>
+              <label>Sort By</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pitches Grid -->
+        <div class="row g-4" id="pitchesContainer">
+          <!-- Dynamic cards will appear here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-5">
+          <i class="fas fa-save fa-3x text-muted mb-3"></i>
+          <h5 class="text-muted">No saved pitches yet</h5>
+          <p class="text-muted">Create your first pitch to see it here!</p>
+          <a href="create-pitch.html" class="btn btn-generate">Create Pitch</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+// saved-pitch.js – 100% DYNAMIC, PDF COMPLIANT (FIXED)
+document.addEventListener("DOMContentLoaded", function () {
+  const container      = document.getElementById("pitchesContainer");
+  const emptyState     = document.getElementById("emptyState");
+  const pitchCountBadge= document.getElementById("pitchCountBadge"); // ← correct ID
+  const searchInput    = document.getElementById("searchPitch");
+  const filterIndustry = document.getElementById("filterIndustry");
+  const sortBy         = document.getElementById("sortBy");
+  const sidebarToggle  = document.querySelector(".sidebar-toggle");
+  const sidebar        = document.querySelector(".dashboard-sidebar");
+
+  let allPitches = [];
+
+  // ---------- LOAD ----------
+  function loadPitches() {
+    allPitches = JSON.parse(localStorage.getItem("pitches") || "[]");
+    if (pitchCountBadge) pitchCountBadge.textContent = allPitches.length;
+    renderPitches(allPitches);
+  }
+
+  // ---------- RENDER ----------
+  function renderPitches(pitches) {
+    container.innerHTML = "";
+    if (pitches.length === 0) {
+      emptyState.classList.remove("d-none");
+      return;
+    }
+    emptyState.classList.add("d-none");
+
+    pitches.forEach((p, i) => {
+      const timeAgo = timeSince(p.time || Date.now());
+      const icon    = getIndustryIcon(p.industry || p.ind);
+
+      const card = document.createElement("div");
+      card.className = "col-lg-6 col-xl-4";
+      card.innerHTML = `
+        <div class="pitch-card">
+          <div class="pitch-card-header">
+            <div class="pitch-icon">${icon}</div>
+            <div class="pitch-meta">
+              <span class="badge bg-success">${p.industry || p.ind || "App"}</span>
+              <small class="text-muted">${timeAgo}</small>
+            </div>
+          </div>
+          <div class="pitch-card-body">
+            <h5 class="pitch-name">${p.name}</h5>
+            <p class="pitch-tagline text-muted fst-italic">${p.tagline}</p>
+            <p class="pitch-excerpt">${(p.pitch || "").substring(0, 80)}...</p>
+          </div>
+          <div class="pitch-card-footer">
+            <button class="btn btn-sm btn-ghost" onclick="editPitch(${i})">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="btn btn-sm btn-generate" onclick="exportPitch(${i})">
+              <i class="fas fa-download"></i> Export
+            </button>
+            <button class="btn btn-sm btn-clear" onclick="deletePitch(${i})">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // ---------- ACTIONS (use original array index) ----------
+  window.editPitch = (i) => {
+    const p = allPitches[i];
+    localStorage.setItem("edit_pitch", JSON.stringify(p));
+    window.location.href = "create-pitch.html?edit=1";
+  };
+
+  window.exportPitch = (i) => {
+    window.location.href = `export.html?pitch=${i}`;
+  };
+
+  window.deletePitch = (i) => {
+    if (confirm("Delete this pitch?")) {
+      allPitches.splice(i, 1);
+      localStorage.setItem("pitches", JSON.stringify(allPitches));
+      loadPitches();
+      showToast("Pitch deleted.", "info");
+    }
+  };
+
+  // ---------- FILTER / SEARCH ----------
+  searchInput.addEventListener("input", filterPitches);
+  filterIndustry.addEventListener("change", filterPitches);
+  sortBy.addEventListener("change", filterPitches);
+
+  function filterPitches() {
+    let filtered = [...allPitches];
+
+    // search
+    const q = searchInput.value.toLowerCase();
+    if (q) {
+      filtered = filtered.filter(p =>
+        (p.name || "").toLowerCase().includes(q) ||
+        (p.tagline || "").toLowerCase().includes(q)
+      );
+    }
+
+    // industry
+    const ind = filterIndustry.value;
+    if (ind) filtered = filtered.filter(p => (p.industry || p.ind) === ind);
+
+    // sort
+    const s = sortBy.value;
+    if (s === "date") {
+      filtered.sort((a, b) => (b.time || 0) - (a.time || 0));
+    } else if (s === "name") {
+      filtered.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+    } else if (s === "industry") {
+      filtered.sort((a, b) => (a.industry || a.ind || "").localeCompare(b.industry || b.ind || ""));
+    }
+
+    renderPitches(filtered);
+  }
+
+  // ---------- HELPERS ----------
+  function timeSince(date) {
+    const seconds = Math.floor((new Date() - date) / 1000);
+    const intervals = [
+      [31536000, "year"], [2592000, "month"], [86400, "day"],
+      [3600, "hour"], [60, "minute"]
+    ];
+    for (const [sec, name] of intervals) {
+      const i = Math.floor(seconds / sec);
+      if (i > 1) return `${i} ${name}s ago`;
+      if (i === 1) return `1 ${name} ago`;
+    }
+    return "Just now";
+  }
+
+  function getIndustryIcon(ind) {
+    const map = {
+      "Education": '<i class="fas fa-graduation-cap"></i>',
+      "Healthcare": '<i class="fas fa-heartbeat"></i>',
+      "Fintech": '<i class="fas fa-wallet"></i>',
+      "E-commerce": '<i class="fas fa-shopping-cart"></i>',
+      "AI & Tech": '<i class="fas fa-robot"></i>'
+    };
+    return map[ind] || '<i class="fas fa-briefcase"></i>';
+  }
+
+  function showToast(msg, type) {
+    const t = document.createElement("div");
+    t.className = `toast align-items-center text-bg-${type} border-0 position-fixed`;
+    t.style = "top:1rem; right:1rem; z-index:9999;";
+    t.innerHTML = `<div class="d-flex"><div class="toast-body">${msg}</div>
+                   <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>`;
+    document.body.appendChild(t);
+    new bootstrap.Toast(t, { delay: 3000 }).show();
+    setTimeout(() => t.remove(), 4000);
+  }
+
+  // ---------- SIDEBAR ----------
+  sidebarToggle.onclick = () => sidebar.classList.toggle('show');
+
+  // ---------- INITIAL ----------
+  loadPitches();
+
+  // toast when arriving from create-pitch
+  if (new URLSearchParams(window.location.search).get("new")) {
+    showToast("Pitch saved successfully!", "success");
+  }
+});
+// ====================== LOGOUT ======================
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", (e) => {
+      e.preventDefault();               // stop the <a> default navigation
+      // Remove only what belongs to the session
+      localStorage.removeItem("currentUser");   // if you store logged‑in user
+      localStorage.removeItem("pitches");       // optional – keep drafts?
+      localStorage.removeItem("draft");         // optional – keep draft?
+      // Redirect to home / login page
+      window.location.href = "../index.html";   // or "login.html"
+    });
+  }
+
+  // ====================== INITIAL LOAD ======================
+  const hash = window.location.hash.replace("#", "") || "dashboard";
+  showSection(hash === "create-pitch" ? "create" : hash);
+</script>
+
+</body>
+</html>

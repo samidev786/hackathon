@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- font awesome 5  -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
+    <!-- booststrap 5  -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+<!-- Fixed Navbar (same as your create page) -->
+  <nav class="navbar navbar-expand-lg navbar-dark custom-navbar fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold logo-text" href="#">Pitch<span>Craft</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mb-2 mb-lg-0 ul">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#create">Create</a></li>
+          <li class="nav-item"><a class="nav-link" href="#saved">Saved</a></li>
+          <li class="nav-item"><a class="nav-link active" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Auth Section -->
+  <section class="create-section d-flex align-items-center justify-content-center min-vh-100">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7 col-sm-9">
+          <div class="glass-card auth-card p-5">
+            
+            <!-- Toggle between Login & Register -->
+            <div class="text-center mb-4">
+              <h2 class="auth-heading" id="formTitle">Login to PitchCraft</h2>
+              <p class="text-light" id="formSubtitle">Welcome back! Generate your next big pitch.</p>
+            </div>
+
+            <form id="authForm" novalidate>
+              <!-- Name Field (Register Only) -->
+              <div class="mb-3 form-floating" id="nameField" style="display: none;">
+                <input type="text" class="form-control" id="fullName" placeholder="Full Name" required>
+                <label for="fullName">Full Name</label>
+              </div>
+
+              <!-- Email -->
+              <div class="mb-3 form-floating">
+                <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                <label for="email">Email Address</label>
+              </div>
+
+              <!-- Password -->
+              <div class="mb-3 form-floating">
+                <input type="password" class="form-control" id="password" placeholder="Password" required>
+                <label for="password">Password</label>
+              </div>
+
+              <!-- Confirm Password (Register Only) -->
+              <div class="mb-3 form-floating" id="confirmField" style="display: none;">
+                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
+                <label for="confirmPassword">Confirm Password</label>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-auth w-100 mb-3" id="submitBtn">
+                Login
+              </button>
+
+              <!-- Social Login -->
+              <div class="d-flex justify-content-center gap-3 mb-3">
+                <button type="button" class="btn social-btn"><i class="fab fa-google"></i></button>
+                <button type="button" class="btn social-btn"><i class="fab fa-github"></i></button>
+              </div>
+
+              <!-- Toggle Link -->
+              <p class="text-center text-light mb-0">
+                <span id="toggleText">Don't have an account? <span class="toggle-text">Register</span></span>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- bootsrap js  -->
+ 
+ 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>    
+<script>
+    // auth.js - Login & Register with LocalStorage
+document.addEventListener('DOMContentLoaded', function () {
+    const authForm = document.getElementById('authForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+
+    // Remove toggle, name, confirm fields (since no register)
+    document.getElementById('nameField').style.display = 'none';
+    document.getElementById('confirmField').style.display = 'none';
+    document.getElementById('toggleText').style.display = 'none';
+
+    // Update UI
+    document.getElementById('formTitle').textContent = 'Login to PitchCraft';
+    document.getElementById('formSubtitle').textContent = 'Enter email & password to continue.';
+    document.getElementById('submitBtn').textContent = 'Login';
+
+    // Form Submit
+    authForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        // Sirf check karo ki dono fields bhare hain
+        if (!email) {
+            alert('Please enter your email.');
+            return;
+        }
+        if (!password) {
+            alert('Please enter your password.');
+            return;
+        }
+
+        // Koi bhi validation nahi — direct login
+        localStorage.setItem('currentUser', JSON.stringify({
+            name: email.split('@')[0],  // Username as part before @
+            email: email
+        }));
+
+        // Redirect
+        window.location.href = './pages/dashboard.html';
+    });
+});
+</script>
+</body>
+</html>

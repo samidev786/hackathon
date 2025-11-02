@@ -1,0 +1,70 @@
+/* ============================================================= */
+/* ====================== AUTH PAGE TWEAKS ====================== */
+/* ============================================================= */
+
+/* Headings */
+.auth-heading { 
+  color: gold !important; 
+  font-weight: 700; 
+}
+
+/* ---- CARD DEFAULT SHADOW (darker, always on) ---- */
+.auth-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  /* Default dark shadow – always visible */
+  box-shadow: 0px 0px 15px gold;
+  border-radius: 1rem;
+}
+
+/* Hover – slightly lift + deeper shadow */
+.auth-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Toggle link */
+.toggle-text { 
+  color: #ffda79; 
+  cursor: pointer; 
+  font-weight: 600; 
+}
+.toggle-text:hover { text-decoration: underline; }
+
+/* Input glow */
+.form-control { 
+  box-shadow: 0px 0px 5px #6a11cb; 
+}
+
+/* Primary button */
+.btn-auth {
+  background: linear-gradient(90deg, #ffda79, #f5c156);
+  color: #1a1a2e !important;
+  font-weight: bold !important;
+  border: none !important;
+  padding: 0.6rem 1.2rem !important;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+.btn-auth:hover {
+  background: linear-gradient(90deg, #f5c156, #e6b33b);
+  transform: translateY(-2px);
+}
+
+/* Social buttons */
+.social-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #e6eef8;
+  border-radius: 12px;
+  padding: 0.6rem;
+  transition: all 0.3s ease;
+}
+.social-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffda79;
+  color: #ffda79;
+}
+
+/* Section outer glow (optional – you had it) */
+.create-section {
+  box-shadow: 0px 0px 5px gold !important;
+}
